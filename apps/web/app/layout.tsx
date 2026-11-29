@@ -16,10 +16,39 @@ const bp = process.env.NEXT_PUBLIC_BASE_PATH || "";
  */
 const THEME_CSS = themesCss(THEMES, DEFAULT_THEME);
 
+const DESCRIPTION =
+  "v0.4 consolidation of the AABC × SDA Bocconi Digital Passport for Artworks programme. One pipeline, one passport, one score, one disclosure model.";
+
+/**
+ * The social preview: apps/web/public/social-preview.png, 1280x640. Absolute,
+ * because a link card is fetched by someone else's crawler, and pinned to the
+ * deployed site so local builds without a base path still point at it.
+ */
+const SITE = "https://ethical-tech-colab.github.io/DPA";
+const SOCIAL_IMAGE = {
+  url: `${SITE}/social-preview.png`,
+  width: 1280,
+  height: 640,
+  alt: "Digital Passport for Artworks: one signed record shown to five roles, and two scores read with their coverage. The Bura askos scores 58 and is structurally uncovered; the Getty Bronze scores 28 and is well covered.",
+};
+
 export const metadata: Metadata = {
   title: "DPA — Digital Passport for Artworks",
-  description:
-    "v0.4 consolidation of the AABC × SDA Bocconi Digital Passport for Artworks programme. One pipeline, one passport, one score, one disclosure model.",
+  description: DESCRIPTION,
+  openGraph: {
+    type: "website",
+    url: `${SITE}/`,
+    siteName: "DPA",
+    title: "DPA — Digital Passport for Artworks",
+    description: DESCRIPTION,
+    images: [SOCIAL_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "DPA — Digital Passport for Artworks",
+    description: DESCRIPTION,
+    images: [SOCIAL_IMAGE.url],
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
